@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia Digital Angola - Curso Completo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0B0B0B;
+            --surface-primary: #141414;
+            --accent-start: #FF6B2B;
+            --accent-end: #FFD166;
+            --text-primary: #FFFFFF;
+            --text-secondary: #AAAAAA;
+            --border-radius: 24px;
+            --shadow-soft: 0 8px 32px rgba(0,0,0,0.3);
+            --shadow-hover: 0 16px 48px rgba(255,107,43,0.2);
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* BUTTONS */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+            color: var(--bg-primary);
+            padding: 18px 36px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--accent-start);
+            padding: 16px 32px;
+            border-radius: 20px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-start);
+            transform: translateY(-2px);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, var(--surface-primary) 0%, #1a1a1a 100%);
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 80%, rgba(255,107,43,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255,209,102,0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin: 64px 0;
+        }
+
+        .benefit-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+            padding: 32px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255,107,43,0.1);
+        }
+
+        .benefit-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .pricing-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+            color: var(--bg-primary);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 20px;
+            margin: 32px 0;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: var(--text-secondary);
+            font-size: 24px;
+            margin-left: 16px;
+        }
+
+        /* PROBLEM SECTION */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 48px;
+            align-items: center;
+        }
+
+        .problem-item {
+            background: rgba(255,255,255,0.03);
+            padding: 32px;
+            border-radius: 20px;
+            border-left: 4px solid var(--accent-start);
+            margin-bottom: 24px;
+        }
+
+        /* ACCORDION */
+        .accordion-item {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .accordion-header {
+            padding: 24px 32px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .accordion-header:hover {
+            background: rgba(255,107,43,0.1);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .accordion-content.active {
+            max-height: 500px;
+            padding: 0 32px 32px;
+        }
+
+        /* VIDEO PLAYER */
+        .video-container {
+            position: relative;
+            background: var(--surface-primary);
+            border-radius: 20px;
+            padding: 24px;
+            margin: 24px 0;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 250px;
+            border-radius: 16px;
+            border: none;
+        }
+
+        /* TESTIMONIALS */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+            padding: 40px 32px;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .stars {
+            color: var(--accent-end);
+            margin-bottom: 20px;
+        }
+
+        /* PRICING */
+        .pricing-container {
+            text-align: center;
+            background: rgba(255,255,255,0.02);
+            backdrop-filter: blur(20px);
+            padding: 64px 40px;
+            border-radius: 32px;
+            border: 1px solid rgba(255,107,43,0.2);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .current-price {
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 24px 0;
+        }
+
+        /* GUARANTEE */
+        .guarantee-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            background: linear-gradient(135deg, #00C851, #00A741);
+            color: white;
+            padding: 24px 40px;
+            border-radius: 24px;
+            font-weight: 600;
+            font-size: 20px;
+            margin: 40px 0;
+            box-shadow: 0 12px 32px rgba(0,200,81,0.3);
+        }
+
+        /* STICKY CTA */
+        .sticky-cta {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        /* DASHBOARD */
+        .dashboard {
+            min-height: 100vh;
+            display: none;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .dashboard-header {
+            background: var(--surface-primary);
+            padding: 24px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 0;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: var(--surface-primary);
+            border-right: 1px solid rgba(255,255,255,0.1);
+            padding: 32px 0;
+            overflow-y: auto;
+        }
+
+        .sidebar-item {
+            padding: 20px 32px;
+            cursor: pointer;
+            border-left: 4px solid transparent;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .sidebar-item:hover,
+        .sidebar-item.active {
+            background: rgba(255,107,43,0.1);
+            border-left-color: var(--accent-start);
+            color: var(--accent-start);
+        }
+
+        .main-content {
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .progress-bar {
+            background: rgba(255,255,255,0.1);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 24px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .lesson-video {
+            margin: 32px 0;
+        }
+
+        .lesson-actions {
+            display: flex;
+            gap: 16px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        .btn-complete {
+            background: #00C851;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        /* CHECKOUT */
+        .checkout {
+            display: none;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .checkout.active {
+            display: flex;
+        }
+
+        .checkout-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(30px);
+            padding: 64px;
+            border-radius: 32px;
+            border: 1px solid rgba(255,255,255,0.2);
+            max-width: 500px;
+            width: 100%;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .form-group {
+            margin-bottom: 32px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 16px;
+            color: var(--text-primary);
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-start);
+            box-shadow: 0 0 0 4px rgba(255,107,43,0.1);
+        }
+
+        .form-group input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .hero {
+                padding: 80px 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: fixed;
+                left: -100%;
+                top: 0;
+                height: 100vh;
+                width: 280px;
+                z-index: 200;
+                transition: left 0.3s ease;
+            }
+
+            .sidebar.open {
+                left: 0;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+            .checkout-card {
+                padding: 40px 24px;
+                margin: 20px;
+            }
+
+            .benefits-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .problem-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* UTILITIES */
+        .text-center { text-align: center; }
+        .mb-1 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 2rem; }
+        .mt-2 { margin-top: 2rem; }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0,0,0,0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- LANDING PAGE -->
+    <div id="landing" class="landing active">
+        <!-- HERO -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Domine o Mercado Digital Angolano</h1>
+                    <p class="subtitle">Aprenda do zero a criar, vender e escalar seus próprios cursos online em Angola. Método comprovado que já transformou +500 empreendedores.</p>
+                    
+                    <div class="pricing-badge">
+                        De 150.000 AOA <span class="old-price">→ 49.900 AOA</span>
+                    </div>
+                    
+                    <a href="#checkout" class="btn-primary" onclick="goToCheckout()">Quero Minha Vaga Agora →</a>
+                    
+                    <div style="margin-top: 48px; font-size: 14px; color: var(--text-secondary);">
+                        💰 Pagamento único • Acesso vitalício • Suporte via WhatsApp
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BENEFITS -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">📱</div>
+                        <h3>100% Mobile</h3>
+                        <p>Aulas otimizadas para celular. Aprenda onde e quando quiser no seu Android.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">💰</div>
+                        <h3>Ganhe em Kwanzas</h3>
+                        <p>Configure pagamentos locais (Multicaixa, EMIS, Unitel Money) em minutos.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🚀</div>
+                        <h3>Primeiros Alunos em 7 Dias</h3>
+                        <p>Sistema completo para conseguir suas primeiras vendas ainda esta semana.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROBLEM -->
+        <section style="background: var(--surface-primary);">
+            <div class="container">
+                <div class="text-center mb-2">
+                    <h2 style="font-size: 3rem; background: linear-gradient(135deg, var(--accent-start), var(--accent-end)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Por que 95% falham?</h2>
+                </div>
+                <div class="problem-grid">
+                    <div>
+                        <div class="problem-item">
+                            <h3>❌ Sem método local</h3>
+                            <p>Copiam estratégias gringas que não funcionam em Angola</p>
+                        </div>
+                        <div class="problem-item">
+                            <h3>❌ Pagamentos complicados</h3>
+                            <p>Não sabem configurar Multicaixa, EMIS ou Unitel Money</p>
+                        </div>
+                        <div class="problem-item">
+                            <h3>❌ Sem tráfego local</h3>
+                            <p>Não conhecem WhatsApp Business, Facebook Angola e Instagram local</p>
+                        </div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 6rem; margin-bottom: 32px;">😩</div>
+                        <p style="font-size: 1.3rem; color: var(--text-secondary);">Você já tentou e não deu certo?</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COURSE MODULES -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="text-center mb-2">
+                    <h2 style="font-size: 3rem;">6 Módulos Práticos</h2>
+                    <p style="color: var(--text-secondary); font-size: 1.2rem;">Tudo mastigado para você copiar e colar</p>
+                </div>
+                
+                <div class="accordion-container">
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>📚 Módulo 1: Fundamentos do Infoproduto Angolano</span>
+                            <span>▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p><strong>Prévia:</strong> Como identificar produtos que vendem em Angola</p>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>💻 Módulo 2: Plataformas que Funcionam em Angola</span>
+                            <span>▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p><strong>Prévia:</strong> Hotmart + WordPress + WhatsApp = Perfeição</p>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>✍️ Módulo 3: Criar Conteúdo que Vende</span>
+                            <span>▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p><strong>Prévia:</strong> Scripts prontos em português de Angola</p>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>💵 Módulo 4: Monetização Local</span>
+                            <span>▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p><strong>Prévia:</strong> Multicaixa, EMIS, Unitel Money configurados</p>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>🧮 Módulo 5: Calculadora de Lucro</span>
+                            <span>▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p><strong>Prévia:</strong> Excel pronto para calcular seu ROI</p>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>📅 Módulo 6: Plano 90 Dias</span>
+                            <span>▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p><strong>Prévia:</strong> Cronograma exato para R$10.000/mês</p>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section style="background: var(--surface-primary);">
+            <div class="container">
+                <div class="text-center mb-2">
+                    <h2 style="font-size: 3rem;">Resultados Reais</h2>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <p>"Minha primeira venda em 4 dias! Método simples e direto pro nosso mercado."</p>
+                        <div style="margin-top: 24px; font-weight: 600;">Maria José, Luanda</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <p>"Configurou Multicaixa em 15min. Já faturando 250.000 AOA/mês."</p>
+                        <div style="margin-top: 24px; font-weight: 600;">João Mendes, Huambo</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <p>"Do zero ao meu primeiro curso online. Suporte incrível!"</p>
+                        <div style="margin-top: 24px; font-weight: 600;">Ana Silva, Benguela</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRICING -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="pricing-container">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 16px;">Oferta Especial de Lançamento</h2>
+                    <div style="font-size: 24px; color: var(--text-secondary); text-decoration: line-through;">150.000 AOA</div>
+                    <div class="current-price">49.900 AOA</div>
+                    <div style="color: var(--text-secondary); margin-bottom: 32px;">✓ Pagamento único ✓ Acesso vitalício</div>
+                    <a href="#checkout" class="btn-primary" onclick="goToCheckout()" style="font-size: 20px; padding: 24px 48px;">Garantir Minha Vaga →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- GUARANTEE -->
+        <section class="section-padding">
+            <div class="container text-center">
+                <div class="guarantee-badge">
+                    <span>🛡️</span>
+                    <span>GARANTIA DE 7 DIAS - 100% DO DINHEIRO DE VOLTA</span>
+                </div>
+                <p style="max-width: 600px; margin: 32px auto 0; color: var(--text-secondary); font-size: 1.1rem;">
+                    Se em 7 dias você não conseguir implementar, devolvemos 100% do seu dinheiro. 
+                    Sem perguntas, sem burocracia.
+                </p>
+            </div>
+        </section>
+
+        <!-- FINAL CTA -->
+        <section style="background: linear-gradient(135deg, var(--accent-start), var(--accent-end)); color: var(--bg-primary);">
+            <div class="container text-center">
+                <h2 style="font-size: 3rem; margin-bottom: 24px;">Última Chance</h2>
+                <p style="font-size: 1.3rem; margin-bottom: 48px; font-weight: 500;">Vagas limitadas. Preço sobe em 48h para 97.000 AOA</p>
+                <a href="#checkout" class="btn-primary" onclick="goToCheckout()" style="background: var(--bg-primary); color: var(--accent-end); font-size: 22px; padding: 28px 56px;">🔥 SIM, QUERO MINHA VAGA AGORA! 🔥</a>
+            </div>
+        </section>
+
+        <!-- STICKY CTA -->
+        <div class="sticky-cta">
+            <a href="#checkout" class="btn-primary" onclick="goToCheckout()" style="font-size: 16px; padding: 16px 32px;">
+                Garantir 49.900 AOA →
+            </a>
+        </div>
+    </div>
+
+    <!-- CHECKOUT -->
+    <div id="checkout" class="checkout">
+        <div class="checkout-card">
+            <div class="text-center mb-2">
+                <h2 style="font-size: 2.5rem; margin-bottom: 8px;">Finalizar Compra</h2>
+                <div style="color: var(--accent-start); font-size: 24px; font-weight: 700;">49.900 AOA</div>
+            </div>
+            
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label>Nome Completo</label>
+                    <input type="text" placeholder="Digite seu nome completo" required>
+                </div>
+                <div class="form-group">
+                    <label>Email ou WhatsApp</label>
+                    <input type="text" placeholder="exemplo@gmail.com ou +244 912 345 678" required>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; font-size: 20px;">
+                    Finalizar Compra → Pagamento Seguro
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="dashboard">
+        <div class="dashboard-header">
+            <div class="container">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h2 style="margin: 0; font-size: 1.5rem;">Academia Digital Angola</h2>
+                    <div style="display: flex; gap: 16px; align-items: center;">
+                        <div id="userName" style="font-weight: 500;"></div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <span id="progressText">0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-container">
+            <nav class="sidebar" id="sidebar">
+                <div class="sidebar-item active" data-module="1">📚 Módulo 1: Fundamentos</div>
+                <div class="sidebar-item" data-module="2">💻 Módulo 2: Plataformas</div>
+                <div class="sidebar-item" data-module="3">✍️ Módulo 3: Conteúdo</div>
+                <div class="sidebar-item" data-module="4">💵 Módulo 4: Monetização</div>
+                <div class="sidebar-item" data-module="5">🧮 Módulo 5: Calculadora</div>
+                <div class="sidebar-item" data-module="6">📅 Módulo 6: Plano 90 Dias</div>
+            </nav>
+
+            <main class="main-content">
+                <div id="courseContent">
+                    <!-- Course content loads here -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let currentUser = '';
+        let progress = {};
+        const modules = {
+            1: {
+                title: 'Fundamentos do Infoproduto Angolano',
+                lessons: [
+                    'O que vende em Angola (nichos quentes)',
+                    'Estrutura do curso vencedor',
+                    'Preço psicológico angolano'
+                ],
+                videos: [
+                    'https://www.youtube.com/embed/dQw4w9WgXcQ',
+                    'https://www.youtube.com/embed/dQw4w9WgXcQ',
+                    'https://www.youtube.com/embed/dQw4w9WgXcQ'
+                ]
+            },
+            2: {
+                title: 'Plataformas que Funcionam em Angola',
+                lessons: [
+                    'Hotmart para angolanos',
+                    'WordPress + MemberPress',
+                    'WhatsApp como plataforma'
+                ],
+                videos: [
+                    'https://www.youtube.com/embed/dQw4w9WgXcQ',
+                    'https://www.youtube.com/embed/dQw4w9WgXcQ'
+                ]
+            },
+            // Add more modules...
+        };
+
+        // Navigation
+        function goToCheckout() {
+            document.getElementById('landing').classList.remove('active');
+            document.getElementById('checkout').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function goToDashboard() {
+            document.getElementById('checkout').classList.remove('active');
+            document.getElementById('dashboard').classList.add('active');
+            loadModule(1);
+            updateProgress();
+            document.getElementById('userName').textContent = currentUser || 'Bem-vindo';
+        }
+
+        // Checkout form
+        document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            currentUser = e.target.querySelector('input[type="text"]').value;
+            goToDashboard();
+        });
+
+        // Accordion
+        function toggleAccordion(header) {
+            const content = header.nextElementSibling;
+            const isActive = content.classList.contains('active');
+            
+            // Close all
+            document.querySelectorAll('.accordion-content').forEach(c => {
+                c.classList.remove('active');
+            });
+            document.querySelectorAll('.accordion-header span:last-child').forEach(span => {
+                span.textContent = '▼';
+            });
+            
+            // Toggle current
+            if (!isActive) {
+                content.classList.add('active');
+                header.querySelector('span:last-child').textContent = '▲';
+            }
+        }
+
+        // Dashboard functionality
+        document.querySelectorAll('.sidebar-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const moduleId = this.dataset.module;
+                loadModule(moduleId);
+                
+                // Update active state
+                document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        function loadModule(moduleId) {
+            const module = modules[moduleId];
+            const content = document.getElementById('courseContent');
+            
+            content.innerHTML = `
+                <div style="background: rgba(255,255,255,0.05); padding: 40px; border-radius: 24px; margin-bottom: 32px;">
+                    <h1 style="font-size: 2rem; margin-bottom: 16px;">${module.title}</h1>
+                    <p style="color: var(--text-secondary); margin-bottom: 32px;">Módulo ${moduleId} de 6 • ${module.lessons.length} aulas</p>
+                </div>
+                
+                ${module.lessons.map((lesson, index) => `
+                    <div style="background: rgba(255,255,255,0.03); padding: 32px; border-radius: 20px; margin-bottom: 24px; border-left: 4px solid var(--accent-start);">
+                        <h3 style="margin-bottom: 12px; font-size: 1.3rem;">${lesson}</h3>
+                        <div class="video-container lesson-video">
+                            <iframe src="${module.videos[index % module.videos.length]}" title="Aula ${index + 1}" frameborder="0" allowfullscreen></iframe>
+                        </div>
+                        <div class="lesson-actions">
+                            <button class="btn-complete" onclick="markComplete(${moduleId}, ${index})">
+                                ${progress[`${moduleId}-${index}`] ? '✅ Concluída' : 'Marcar como concluída'}
+                            </button>
+                            <span style="color: var(--text-secondary); align-self: center;">${index + 1}/${module.lessons.length}</span>
+                        </div>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        function markComplete(moduleId, lessonIndex) {
+            const key = `${moduleId}-${lessonIndex}`;
+            progress[key] = !progress[key];
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const totalLessons = Object.values(modules).reduce((acc, m) => acc + m.lessons.length, 0);
+            const completedLessons = Object.keys(progress).filter(k => progress[k]).length;
+            const percentage = Math.round((completedLessons / totalLessons) * 100);
+            
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = percentage + '%';
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Mobile sidebar toggle (if needed)
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        // Initialize
+        window.addEventListener('scroll', () => {
+            const stickyCta = document.querySelector('.sticky-cta');
+            if (window.scrollY > 500) {
+                stickyCta.style.opacity = '1';
+                stickyCta.style.visibility = 'visible';
+            } else {
+                stickyCta.style.opacity = '0';
+                stickyCta.style.visibility = 'hidden';
+            }
+        });
+
+        // Preload progress
+        progress = JSON.parse(localStorage.getItem('courseProgress') || '{}');
+        updateProgress();
+
+        // Save progress
+        window.addEventListener('beforeunload', () => {
+            localStorage.setItem('courseProgress', JSON.stringify(progress));
+        });
+    </script>
+</body>
+</html>
